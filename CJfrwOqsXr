@@ -1,0 +1,21 @@
+import random
+
+def generate_random_password(length):
+    special_chars = "!@#$%^&*"
+    letters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    digits = "1234567890"
+
+    password = ""
+    for _ in range(length):
+        random_type = random.choice(["special", "letter", "digit"])
+        if random_type == "special":
+            password += random.choice(special_chars)
+        elif random_type == "letter":
+            password += random.choice(letters)
+        else:
+            password += random.choice(digits)
+
+    return password
+
+random_password = generate_random_password(12)
+print(random_password)
